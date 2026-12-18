@@ -1,218 +1,362 @@
 ---
-name: JB·DEV — Cracktro Void Queue
-description: Personal landing page for Jesús Briceño — one bitmap face on an emissive black void, where rank is depth and nothing is ever enclosed.
+name: Oscuro técnico — Dark Technical with Retro Pixel Accents
+description: Personal landing page for Jesús Briceño — a readable, dark technical one-pager with amber signal color, system typography for reading, and retro/pixel details kept as an accent.
 colors:
-  void: "#050505"
-  dust-0: "#f2efe6"
-  dust-1: "#b9b6ac"
-  dust-2: "#7d7b74"
-  dust-3: "#4a4944"
-  amber: "#e8a33d"
+  bg: "#0e0f12"
+  surface: "#16181d"
+  surface-2: "#1d2027"
+  line: "#2a2e37"
+  line-strong: "#3d4350"
+  ink: "#eceae4"
+  muted: "#a6a49d"
+  card-body: "#cfccc4"
+  accent: "#e8a33d"
+  accent-hover: "#f0b456"
+  accent-deep: "#8a5f1c"
+  accent-ink: "#1a1206"
+  ok: "#6fcf8a"
+  info: "#8fb4ff"
 typography:
   display:
     fontFamily: '"Silkscreen", ui-monospace, monospace'
-    fontSize: "clamp(1.5rem, 5.2vw, 3.4rem)"
-    fontWeight: 400
-    letterSpacing: "0.12em"
-  text:
+    fontSize: "clamp(1.9rem, 5.5vw, 3.4rem)"
+    fontWeight: 700
+    letterSpacing: "0.01em"
+  heading:
     fontFamily: '"Silkscreen", ui-monospace, monospace'
-    fontSize: "0.75rem"
+    fontSize: "clamp(1.25rem, 2.6vw, 1.65rem)"
+    fontWeight: 700
+    letterSpacing: "0.01em"
+  label:
+    fontFamily: '"Silkscreen", ui-monospace, monospace'
+    fontSize: "0.82rem"
+    fontWeight: 700
+    letterSpacing: "0.01em"
+  text:
+    fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+    fontSize: "1rem"
     fontWeight: 400
+  mono:
+    fontFamily: 'ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace'
+    fontSize: "0.8rem"
+    fontWeight: 500
 components:
-  link-contact:
-    textColor: "{colors.dust-1}"
+  header:
+    backgroundColor: "{colors.bg}"
+    borderBottom: "1px solid {colors.line}"
+    minHeight: "3.75rem"
+  mark:
+    fontFamily: "{typography.display.fontFamily}"
+    fontSize: "0.95rem"
+    fontWeight: 700
+    textColor: "{colors.ink}"
+    accentTextColor: "{colors.accent}"
+  nav-link:
     typography: "{typography.text}"
-    padding: "0.4rem 0.2rem"
-  link-contact-hover:
-    textColor: "{colors.amber}"
+    textColor: "{colors.muted}"
+    minHeight: "2.75rem"
+  nav-link-hover:
+    textColor: "{colors.ink}"
   lang-switch:
-    textColor: "{colors.dust-2}"
+    typography: "{typography.mono}"
+    backgroundColor: "{colors.surface}"
+    border: "1px solid {colors.line}"
+    borderRadius: "2px"
+    minHeight: "2.75rem"
+  lang-switch-active:
+    textColor: "{colors.accent}"
+  hero-avatar:
+    backgroundColor: "linear-gradient(140deg, {colors.line}, {colors.surface-2})"
+    border: "2px solid {colors.accent}"
+    boxShadow: "4px 4px 0 {colors.accent-deep}"
+    cornerRadius: "0"
+  hero-kicker:
+    typography: "{typography.mono}"
+    textColor: "{colors.accent}"
+  hero-lead:
     typography: "{typography.text}"
-    padding: "0.3rem 0.2rem"
-  lang-switch-hover:
-    textColor: "{colors.dust-1}"
-  queue-item-d1:
-    textColor: "{colors.dust-1}"
+    textColor: "{colors.muted}"
+  hero-caret:
+    backgroundColor: "{colors.accent}"
+    width: "0.5em"
+    height: "0.82em"
+    animation: "caret-blink 1.1s steps(1) infinite"
+  area-tag:
+    typography: "{typography.label}"
+    fontWeight: 400
+    backgroundColor: "{colors.surface-2}"
+    border: "1px solid {colors.line}"
+    borderRadius: "2px"
+  button:
     typography: "{typography.text}"
-  queue-item-d2:
-    textColor: "{colors.dust-2}"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    border: "1px solid {colors.line}"
+    borderRadius: "2px"
+    minHeight: "2.75rem"
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.accent-ink}"
+    boxShadowOnHover: "3px 3px 0 {colors.accent-deep}"
+  section-title:
+    typography: "{typography.heading}"
+    textColor: "{colors.ink}"
+  section-number:
+    fontFamily: "{typography.heading.fontFamily}"
+    fontSize: "0.9rem"
+    fontWeight: 400
+    textColor: "{colors.accent}"
+  project-card:
+    backgroundColor: "{colors.surface}"
+    border: "1px solid {colors.line}"
+    borderRadius: "2px"
+    boxShadowOnHover: "4px 4px 0 {colors.line-strong}"
+  project-card-pending:
+    border: "1px dashed {colors.line}"
+    backgroundColor: "transparent"
+  project-card-body:
     typography: "{typography.text}"
-  queue-item-d3:
-    textColor: "{colors.dust-3}"
+    textColor: "{colors.card-body}"
+  project-stack:
+    typography: "{typography.mono}"
+    textColor: "{colors.muted}"
+  project-link:
     typography: "{typography.text}"
-  queue-item-d4:
-    textColor: "{colors.dust-3}"
+    backgroundColor: "{colors.surface-2}"
+    border: "1px solid {colors.line}"
+    borderRadius: "2px"
+    minHeight: "2.5rem"
+  status-chip:
+    typography: "{typography.label}"
+    border: "1px solid currentColor"
+    borderRadius: "2px"
+  status-chip-live:
+    textColor: "{colors.ok}"
+  status-chip-soon:
+    textColor: "{colors.accent}"
+  status-chip-dev:
+    textColor: "{colors.info}"
+  form-input:
     typography: "{typography.text}"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    border: "1px solid {colors.line}"
+    borderRadius: "2px"
+  form-status:
+    typography: "{typography.text}"
+    textColor: "{colors.muted}"
+  form-status-ok:
+    textColor: "{colors.ok}"
+  form-status-error:
+    textColor: "{colors.accent}"
+  footer:
+    typography: "{typography.mono}"
+    textColor: "{colors.muted}"
+    borderTop: "1px solid {colors.line}"
 ---
 
-# Design System: JB·DEV — Cracktro Void Queue
+# Design System: Oscuro técnico — Dark Technical with Retro Pixel Accents
 
 ## Overview
 
-**Creative North Star: "The Cracktro Title Screen"**
+**Creative North Star: "Readable dark technical, retro as an accent."**
 
-The page is a worked queue built from a cracktro title screen: one bitmap face on an emissive black void, rank expressed as depth, dust drifting behind, nothing ever enclosed. The visitor lands in the void — three dust fields drifting at three speeds — and finds the name dead still and brightest at the center of the front plane, an amber caret blinking at its head. What Jesús does recedes behind him as a queue of lines stepping back into the dark; how to reach him sits at the front plane again, beside the caret. The direction contract lives as the first HTML comment in `static/index.html` (seed key 7b69ad24, challenger 4 "void"); this document records what the shipped code actually does.
+The shipped site is the chosen artboard `design/web-redesign/02-oscuro-tecnico.html` ("Oscuro técnico"), adapted to the real stack (one static HTML page, one external stylesheet, two small external scripts). The base is a calm, readable dark one-pager: near-black ground, rounded-off (2px) surfaces defined by hairline borders, system sans for everything people read, and one amber signal color. On top of that base, the retro/pixel-art wish from the original brief survives **as an accent only** (user decision L6, S1 amendment "Retro como acento, legible de base"): a pixel display face on the name and section titles, a blinking amber caret, square pixel framing on the avatar, and hard, unblurred offset shadows as a hover/focus cue. Nothing that carries reading text is set in the pixel face.
 
-The system is radically minimal in means — six colors, one typeface, two type sizes, zero containers — and maximal in discipline. Hierarchy is carried entirely by brightness and letterspacing; depth is a stepped ladder, never a shadow; state is a probe of amber. The page refuses every card, box, rule, and divider: overlap is allowed, enclosure never. Motion belongs to the rear layers alone; the front plane is still except for the caret's hard blink. The result must feel built by its subject — a demo-scene love letter from a developer who cares about craft — not generated from a template.
+The page is a single document with bilingual ES/EN copy switched without reload, a project section in two groups (published products, then in-development repositories), an About + Contact two-column block, and a footer. Styling lives entirely in `static/css/site.css`; the CSP (`style-src 'self'`, `script-src 'self'`) forbids inline styles, inline scripts and event-handler attributes.
 
 **Key Characteristics:**
 
-- Emissive black ground (#050505) with four dust neutrals ash-to-ivory and exactly one accent, signal amber.
-- One bitmap face (self-hosted Silkscreen) at exactly two sizes: a fluid display clamp and a single small text size.
-- Depth expressed as brightness step + letterspacing step + drift rate — never as shadow, lift, or overlap order.
-- No rules, boxes, dividers, or rounded surfaces anywhere; the only line in the system is the keyboard focus ring.
-- Rear-only motion: dust fields drift, the front plane is still except the amber caret's steps(1) blink.
-- Bilingual ES/EN in one document, flipped without reload; no trackers, no cookies, no external requests.
+- Near-black ground (`#0e0f12`) with two raised surface steps, hairline `#2a2e37` borders, ivory ink and one amber signal color.
+- Reading typography is the system sans stack; `ui-monospace` carries labels, stacks and footer. Self-hosted Silkscreen (OFL) is a *pixel accent* restricted to six display roles (see Retro accents).
+- Cards, buttons, inputs and chips share a crisp 2px corner radius; the avatar is a square pixel frame.
+- One motion in the whole system: the amber caret's `steps(1)` blink. It stops (stays lit) under `prefers-reduced-motion`.
+- Fully bilingual ES/EN in one document through `[data-lang="es"|"en"]` sibling pairs toggled with `hidden`; no trackers, no cookies, no external requests.
 
 ## Colors
 
-The palette is dust on a void: four warm-greys stepping from deep ash to ivory, and one signal amber that means "alive."
+The palette is a dark technical stack: near-black ground, cool neutral surfaces, warm ivory text, one amber signal, and two status hues.
 
 ### Primary
 
-- **Signal Amber** (`--amber`, #e8a33d): the only accent in the system, and it is reserved for signal. It fills the caret block, marks the active language option, answers any hover/focus probe on links and the language switch, rings keyboard focus, and inverts text selection. Its rarity is the point.
+- **Signal Amber** (`--accent`, #e8a33d): the only accent in the system, reserved for signal. It colors the caret, the active language option, section numbers, the kicker, the avatar frame and initials, the soon-status chip, the primary button, the error status text, hover/focus borders on links, and the `:focus-visible` ring. Its hover step is **Amber Hover** (`--accent-hover`, #f0b456); `--accent-ink` (#1a1206) is the text color placed on amber fills; **Amber Deep** (`--accent-deep`, #8a5f1c) is the hard pixel shadow cast by the avatar frame and the primary button on hover/focus.
+- **Live Green** (`--ok`, #6fcf8a): the "Publicado / Live" status chip and the success form status.
+- **Info Blue** (`--info`, #8fb4ff): the "En desarrollo / In dev" and "Experimental" status chips.
 
 ### Neutral
 
-- **Emissive Black / The Void** (`--void`, #050505): the ground of everything — body background, selection text color, favicon field. It is not a surface among surfaces; it is the space the page happens in.
-- **Ivory Dust** (`--dust-0`, #f2efe6): the front plane. Default text color and the name line — the brightest text on the page, with a faint ivory glow.
-- **Light Ash** (`--dust-1`, #b9b6ac): first rank back. The role line, queue rank d1, contact links at rest, and the language switch's hover/focus answer.
-- **Ash** (`--dust-2`, #7d7b74): second rank back. Queue rank d2, the first aside line, the JB·DEV board mark, the language switch at rest; also the dot color of the nearest dust field.
-- **Deep Ash** (`--dust-3`, #4a4944): deepest rank. Queue ranks d3 and d4, the second aside line, the footer, the language separator, and the dot color of the two far dust fields.
+- **Ground** (`--bg`, #0e0f12): body background, sticky header (at 90% with a blur), favicon field.
+- **Surface** (`--surface`, #16181d): cards, form inputs, secondary buttons, language switch.
+- **Surface 2** (`--surface-2`, #1d2027): area tags, project links, the avatar gradient's dark end.
+- **Line** (`--line`, #2a2e37): every resting hairline border and section divider; also the avatar gradient's light end.
+- **Line Strong** (`--line-strong`, #3d4350): the hover/focus border step and the hard pixel shadow under cards on hover/focus; the inactive separator in the language switch.
+- **Ink** (`--ink`, #eceae4): default text, card titles, button labels, tag text.
+- **Muted** (`--muted`, #a6a49d): lead paragraph, section subtitles, nav links at rest, kicker-adjacent metadata, tech stacks, footer, input borders' hover step.
+- **Card Body** (`--card-body`, #cfccc4): project descriptions and the About paragraph — slightly dimmer than ink so card titles stay dominant.
 
 ### Named Rules
 
-**The One Signal Rule.** Amber is used only where the system is alive: the caret, the active language, a hover/focus probe, the focus ring, the selection fill. Amber is never used for resting body text, decoration, or large fills. If amber appears and nothing is being signaled, remove it.
+**The One Signal Rule.** Amber means "alive or actionable": caret, active language, hover/focus answer, section number, primary action, soon-status chip, validation error. It is never used for resting body text or large decorative fills (selection inversion is the single sanctioned fill).
 
-**The Dust Ladder Rule.** Text steps back by switching dust tokens, never by applying opacity. A rank is a color: d1 = `--dust-1`, d2 = `--dust-2`, d3/d4 = `--dust-3`. Opacity fades the bitmap face; the ladder keeps every glyph crisp.
+**The Border-Not-Shadow Rule.** At rest, separation is carried by a 1px `--line` border on a `--surface` step, never by a blurred shadow. Blurred shadows do not exist in this system; the only shadows are hard, unblurred pixel offsets that appear on hover/focus.
 
 ## Typography
 
-**Display Font:** Silkscreen (self-hosted woff2, `font-display: swap`, with `ui-monospace, monospace` fallback)
-**Body Font:** Silkscreen — the same face; there is no second family
-**Label/Mono Font:** Silkscreen — all text, at every rank, is the bitmap face
+**Display / Pixel Accent Font:** Silkscreen (self-hosted woff2, `font-display: swap`, with `ui-monospace` fallback) — used only where listed in Retro accents.
+**Body Font:** system sans (`system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`)
+**Mono Font:** `ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace`
 
-**Character:** A pixel bitmap face that reads like a cracktro title screen: every line is uppercase, wide-tracked, and set far from its neighbors. The face ships regular and bold weights, but the shipped page renders regular only — hierarchy is brightness and tracking, not weight.
+**Character:** a technical, unfussy reading voice with a retro machine voice layered on top. The sans stack carries every sentence a visitor came to read; the pixel face is a poster accent on the name, section titles and small uppercase labels. The two voices never swap roles.
 
 ### Hierarchy
 
-The system commits to exactly two sizes, exposed as tokens on `:root`:
-
-- **Display** (`--display`, regular 400, clamp(1.5rem, 5.2vw, 3.4rem), letterspacing 0.12em): the name line only — the single brightest, largest element, glowing faintly ivory. On narrow widths its tracking sheds to 0.06em.
-- **Text** (`--text`, regular 400, 0.75rem): everything else — board mark, language switch, role line, queue, asides, contact links, footer. Rank within this size is carried by dust token and letterspacing: the role line tracks at 0.42em; queue ranks track 0.3em → 0.4em → 0.5em → 0.6em as they step back; asides track 0.28em and 0.36em; contact links 0.34em; the board mark 0.5em; the footer 0.4em. Aside lines cap at 60ch.
-
-### Named Rules
-
-**The Two Sizes Rule.** One bitmap face at exactly two sizes: the fluid display clamp and the one small text size. Hierarchy is brightness + letterspacing, never a third size, a second family, or a heavier weight.
+- **Display / name** (`--pixel`, 700, `clamp(1.9rem, 5.5vw, 3.4rem)`, uppercase, line-height 1.15): the H1 only, followed by the amber caret. On narrow screens the H1 sheds to `clamp(1.7rem, 8vw, 2.2rem)`.
+- **Heading** (`--pixel`, 700, `clamp(1.25rem, 2.6vw, 1.65rem)`, uppercase): the three H2 section titles. Each is prefixed by a small **section number** (`--pixel`, 400, 0.9rem, amber).
+- **Hero name kicker** (`--mono`, 500, 0.85rem, amber): the `// desarrollador, siempre aprendiendo` line.
+- **Lead** (sans, 400, 1.2rem / 1.05rem mobile, `--muted`): the hero introduction, capped at 40rem.
+- **Card title** (sans, 650, 1.2rem, `--ink`): project names.
+- **Card body** (sans, 400, 0.95rem, `--card-body`): project descriptions.
+- **Tech stack line** (`--mono`, 400, 0.78rem, `--muted`): what each project is built with.
+- **Labels** (`--pixel`, 700 at 0.82rem for status chips; 400 at 0.85rem for area tags): uppercase, never below 0.8rem.
+- **UI text** (sans, 0.9–0.95rem): nav links, buttons, form labels, form status.
+- **Footer** (`--mono`, 0.8rem, `--muted`): the single legal/cookies line.
 
 ## Layout
 
-The page is a single centered column — `min-height: 100dvh`, flex column, natural document scroll — with a top strip, a centered main block, and a footer. The top strip is a baseline-aligned row (board mark left, language switch right) padded 1rem vertically and clamp(1.2rem, 4vw, 3rem) horizontally — no enclosure, just baselines. The main block centers on both axes via `margin-block: auto`, with a 1.1rem gap between its elements and 2rem / 1.2rem padding; the queue inside it stacks with a .8rem gap (1rem above the queue), and the contact row wraps with a 1.2rem × 2.6rem gap, 1.2rem below the asides. The probe form (name, email, message, TRANSMITIR) follows the contact row at the same text size, its fields riding baselines under 1px dust-3 underlines; focus is the amber signal. The footer is a single centered line padded 1.2rem. Mobile-first: the base styles carry the narrow-shed tracking and the page scrolls whenever the content exceeds the viewport; desktop (≥641px) recovers the full letterspacing depth ladder, and at 1440×900 the composition still fits one viewport with no scroll.
+One centered column, `max-width: 72rem`, horizontal padding `1.5rem` (`1.15rem` below 640px). Document order: sticky header → hero → Projects section (`#proyectos`) → About + Contact section (`#sobre-mi`, `#contacto`) → footer. Stretching flex column (`min-height: 100dvh`) so the footer sits at the bottom on short viewports. Sections that are anchor targets carry `scroll-margin-top` (5rem desktop, 7rem mobile header) so the sticky header never covers a heading.
 
-Layering is explicit: the three dust fields are fixed behind everything (`inset: -100px`, `pointer-events: none`), and the top strip, main, and footer all sit at `z-index: 2` above them. Horizontal padding tracks `clamp(1.2rem, 4vw, 3rem)`.
-
-At narrow widths (≤640px) the layout sheds letterspacing steps but never brightness steps: queue ranks d2–d4 collapse to 0.3em tracking, the deep aside to 0.28em, the name to 0.06em, the role line to 0.3em, and contact links to 0.24em. The dust ladder stays fully intact.
-
-### Named Rules
-
-**The Narrow-Shed Rule.** Below 640px, shed tracking steps, never brightness steps. Depth must remain legible by color alone when the screen is too narrow to afford wide letterspacing.
+- **Header:** sticky top bar, `min-height: 3.75rem`, mark on the left (pushed by `margin-right: auto`), nav links, language switch on the right. From 720px down the bar wraps into two rows: mark + language switch on the first row, the three section links spread across a compact second row (nav is never hidden).
+- **Hero:** two-column grid (`auto 1fr`, 2rem gap, vertically centered), avatar on the left, kicker → H1 → lead → area tags → actions on the right. Padding `5.5rem 0 4.5rem`; below 640px it stacks into one column with `2.75rem 0 2.5rem` padding and a 5rem avatar.
+- **Projects:** section head (H2 + one-line subtitle, `space-between`, wrapping), then a 3-column card grid (2 columns ≤960px, 1 column ≤640px), then the mono group subhead `// en desarrollo — código en GitHub`, then the second 3-column grid.
+- **About + Contact:** two-column grid (1fr 1fr, 3rem gap; one column ≤960px). About is a heading + one short paragraph; Contact is a heading + lead line + the form.
+- **Cards:** flex column so the stack line sits at the bottom (`margin-top: auto`) and links align across a row. Card top row is a wrapping `space-between` row of title + status chip.
+- **Touch targets:** every interactive control is at least 44px tall on mobile (`min-height: 2.75rem` on nav links, buttons, language switch, project links, mark).
 
 ## Elevation & Depth
 
-This system is flat — there are no box-shadows used as elevation and no lifted surfaces anywhere. Depth is conveyed by three coordinated channels, and only three:
+Flat by default; depth is border + surface step. There are **no blurred shadows** in this system. Two hard, unblurred pixel offsets exist as a retro interaction cue:
 
-1. **Brightness step** — each rank back is one dust token darker (the Dust Ladder).
-2. **Letterspacing step** — each rank back tracks wider, so deeper lines feel more diffuse.
-3. **Drift rate** — the rear dust fields move, and nearer dust drifts faster: far (90px × 70px dot tile) drifts one cycle in 90s, mid (140px × 110px, offset 30px 40px) in 55s, near (220px × 170px, brighter dots, offset 80px 20px) in 32s. All three share one drift vector, translate3d(-160px, 90px, 0), linear, infinite.
+1. **Avatar frame** — always visible: 2px amber border on square corners plus `4px 4px 0 var(--accent-deep)` (`3px 3px 0` on mobile).
+2. **Hover/focus pixel cue** — cards get `4px 4px 0 var(--line-strong)` and a matching border step on hover or `:focus-within`; the primary button gets `3px 3px 0 var(--accent-deep)` on hover/focus. The pending (dashed) card does not raise on hover — it is not interactive.
 
-The depth ladder as shipped: front plane (name in ivory with a faint glow, caret, contact at light ash) → role line and queue d1 (light ash) → queue d2 and first aside (ash) → queue d3 and second aside (deep ash) → queue d4 (deep ash, widest tracking) → the three dust fields behind all text.
-
-The glows that do exist are **emissive, not elevating** — light emitted by a bright thing, not a shadow cast by a lifted thing: the name carries a 24px ivory glow (rgba(242,239,230,0.28)); the caret carries a 14px amber glow (rgba(232,163,61,0.8)); contact links on probe carry a 12px amber glow (rgba(232,163,61,0.6)); the active language option carries a 10px amber glow (rgba(232,163,61,0.5)).
-
-### Named Rules
-
-**The Rank-Is-Depth Rule.** Rank is depth, and depth is brightness step + letterspacing step (+ drift rate for dust). Never reach for shadows, scale, borders, or z-stacking to separate ranks.
-
-**The Rear-Only Motion Rule.** Motion belongs to the rear layers: the dust fields drift, the front plane is still. The sole exception is the amber caret, which blinks with a hard steps(1) cut at 1.1s. Under `prefers-reduced-motion: reduce`, both stop — the dust freezes and the caret stays lit.
+The sticky header sits above content at `z-index: 10` with a translucent ground and `backdrop-filter: blur(8px)`.
 
 ## Shapes
 
-The form language is the absence of form: every corner is square (border-radius 0 everywhere), there are no borders, no rules, no dividers, no cards, and no containers of any kind. Elements relate by position, brightness, and tracking alone — overlap is allowed, enclosure never. The only "line" in the entire system is the keyboard focus ring: a 1px solid amber outline at 4px offset, shown only on `:focus-visible`. The selection state inverts the world — amber ground with void-colored text — the single sanctioned area fill of the accent. The favicon is the system in miniature: a 32×32 void square with a 4×16 amber bar, the caret glyph.
+- **Radius:** 2px on cards, buttons, inputs, chips, tags, links and the language switch — crisp and slightly squared to read technical/pixel. **0px on the avatar** (a square pixel frame). Nothing is a full pill or a circle.
+- **Borders:** 1px `--line` at rest, `--line-strong` on hover/focus, 1px `currentColor` for status chips, 2px amber for the avatar. The pending card uses a **dashed** border with a transparent fill to signal "not yet a live link".
+- **Divider:** 1px `--line` between sections, above the footer and under the header.
+- **Caret:** a solid amber block (`0.5em × 0.82em`) after the name in the H1, no rounding.
+- **Favicon:** 32×32 dark rounded-off square with a 2px amber border and an amber caret block — the system in miniature.
 
-### Named Rules
+## Retro accents
 
-**The Enclosure-Never Rule.** No cards, boxes, borders, dividers, or rounded surfaces — ever. If a grouping needs to be visible, express it with spacing, brightness, and tracking instead.
+Retro/pixel art is an **accent over a readable base** (S1 amendment, L6). These are the hard rules for where it may appear:
+
+**Where the pixel font (Silkscreen) is allowed — and nowhere else:**
+
+1. The header mark (`jesusjbriceno.dev`, 0.95rem desktop / 0.8rem mobile, 700).
+2. The name H1 (the large display clamp, 700).
+3. The three section H2 titles (`Proyectos`, `Sobre mí`, `Contacto` — heading clamp, 700).
+4. The section numbers `01 / 02 / 03` (0.9rem, 400, amber).
+5. The avatar initials `JB` inside the avatar frame (2rem desktop / 1.5rem mobile, 700, amber).
+6. Status chips (`Publicado/Live`, `Pronto/Soon`, `En desarrollo/In dev`, `Experimental` — 0.82rem, 700) and area tags (0.85rem, 400).
+
+**Minimum size:** chips and tags never go below ~0.8rem (13px); the shipped values are 0.82rem and 0.85rem. If a chip label grows, give it room by wrapping the card top row — never shrink the label.
+
+**Never pixel:** lead paragraph, card titles, card descriptions, tech stack lines, buttons, nav links, form labels/inputs/status, footer — all stay system sans or `ui-monospace`.
+
+**Caret:** a solid amber block placed after the name inside the H1, `aria-hidden`. It blinks with `steps(1)` at 1.1s (hard cut, no fade). Under `prefers-reduced-motion: reduce` the animation is removed and the caret stays lit.
+
+**Hard shadows (pixel cue):** unblurred offset shadows only, never blurred: avatar frame (always), cards on hover/`:focus-within`, primary button on hover/focus. Shadows never move or animate.
+
+**Not used:** no scanlines, no CRT flicker, no glitch effects, no dust/parallax animation, no pixel-art raster images, no marquee.
+
+**Reduced motion:** all transitions collapse and the caret animation is disabled while staying visible; smooth scrolling is turned off.
 
 ## Components
 
-### The Name Line (signature component)
+### Header
 
-The one display-size element: the visitor's anchor, dead still at the front plane, the brightest text on the page.
-
-- **Shape:** no container — a flex row of caret block + name, gap 0.5em, centered.
-- **Color:** ivory (`--dust-0`) with the faint 24px ivory glow.
-- **Caret:** a solid amber block 0.45em × 1.05em with a 14px amber glow, blinking at 1.1s with steps(1) — a hard cut to invisible at 50%, no fade. Under reduced motion it stays lit.
-- **Behavior:** never animated, never hovered; it simply burns.
-
-### Queue Lines
-
-The four things Jesús does, each one depth step back.
-
-- **Shape:** a bare list (no markers), stacked with 1rem gaps.
-- **Color assignment:** d1 light ash / 0.3em tracking, d2 ash / 0.4em, d3 deep ash / 0.5em, d4 deep ash / 0.6em. Below 640px, d2–d4 shed to 0.3em tracking; the color steps hold.
-
-### Aside Lines
-
-Two personal lines ("I like understanding how things work on the inside / breaking them to see why they break"), sitting between queue and contact.
-
-- **Shape:** paragraphs capped at 60ch.
-- **Color assignment:** first line ash at 0.28em tracking (rank d2), second deep ash at 0.36em (rank d3); the deep line sheds to 0.28em below 640px.
-
-### Contact Links
-
-The front plane again: GitHub, LinkedIn, Email — bare uppercase words, no underline, no boxes.
-
-- **Shape:** a wrapping row, gap 1.2rem × 2.6rem; each link padded 0.4rem 0.2rem for a comfortable hit area.
-- **Rest:** light ash, 0.34em tracking.
-- **Hover / Focus:** the probe answer — amber with a 12px amber glow, transitioning color and glow over 0.2s. Keyboard focus adds the 1px amber ring at 4px offset.
-- **Behavior:** external links open in a new tab with `rel="noopener me"`; email is a mailto.
+Sticky top bar with the mark, three section links and the language switch. Mark is `jesusjbriceno` + amber `.dev`, uppercase pixel font, min-height 44px, linking to `#top`. Nav links are sans, `--muted` at rest, `--ink` on hover, 44px tall. Mobile (≤720px) wraps: mark + switch on row one, nav links spread on row two above a hairline.
 
 ### Language Switch
 
-A DIP switch for tongues: `ES · EN`, both languages living in the same document.
+`ES · EN`, always both visible, 44px tall, mono 600 0.8rem, surface fill, 1px line border, 2px radius. The **active** language is highlighted in amber by CSS alone: `html[lang="es"] .lang__opt--es` / `html[lang="en"] .lang__opt--en`; the separator dot is `--line-strong`. Shipped as `<button id="lang-switch" role="switch" aria-checked>`; `static/js/lang.js` flips visibility of every `[data-lang]` node via `hidden`, updates `html[lang]` and `aria-checked`, persists the choice in `localStorage` (`jbdev-lang`) and defaults to the browser language with Spanish fallback. Every visible string in the page exists as an ES/EN sibling pair (the switch pair itself and the avatar initials are language-neutral and intentionally outside `[data-lang]`).
 
-- **Shape:** a fully unstyled button — no background, no border — padded 0.3rem 0.2rem, 0.3em tracking, ash at rest; the separator dot is deep ash.
-- **Active option:** amber with a 10px amber glow. The active side is driven by `html[lang]`.
-- **Hover / Focus:** the whole switch answers in light ash; keyboard focus adds the amber ring.
-- **Behavior:** ships as `role="switch"` with `aria-checked` tracking EN. The shipped `lang.js` flips visibility of `[data-lang]` spans via `hidden` — no reload — persists the choice in localStorage (`jbdev-lang`), defaults to the browser language with Spanish fallback, and responds to click, Enter, and Space.
+### Hero, Avatar and Caret
 
-### Board Mark & Footer Line
+Two-column hero. The avatar is a 7.5rem square pixel frame (5rem mobile): 2px amber border, no radius, dark gradient fill, hard amber-deep shadow, pixel "JB" initials, `role="img"` with a bilingual label. A future photo replaces the `<span class="avatar">` with a single `<img class="avatar" ...>` (CSP `img-src 'self'`); the class keeps the pixel frame, and `object-fit: cover` is already set. The H1 carries the name in pixel uppercase with the amber caret after it. Below it: lead paragraph, area tags, and the action row (amber primary "Ver proyectos" anchor + outline GitHub/LinkedIn buttons).
 
-- **Board mark:** "JB·DEV" top-left — text size, 0.5em tracking, ash. Pure typography, no logo asset.
-- **Footer line:** one centered line ("no cookies · no trackers") — deep ash, 0.4em tracking, the dimmest text on the page.
+### Area Tags
 
-### Dust Fields
+Wrapping list of pixel uppercase labels on `--surface-2` with 1px `--line` border and 2px radius; 0.85rem, 400, `.35rem .6rem` padding.
 
-Three fixed, pointer-transparent layers of 1px radial-gradient dots tiling behind everything — the system's parallax. Far dots (deep ash) drift 90s, mid (deep ash, offset tile) 55s, near (ash, slightly larger dots) 32s, all along translate3d(-160px, 90px, 0). They stop under reduced motion.
+### Buttons
+
+44px tall, 2px radius, sans 600 0.95rem. Default: surface fill, line border, ink text; hover border steps to `--muted`. Primary: amber fill, `--accent-ink` text, hover `--accent-hover` + hard `3px 3px 0 var(--accent-deep)` shadow (also on `:focus-visible`). Disabled: 60% fill with progress cursor. Focus ring is the global 2px amber `:focus-visible` outline at 3px offset.
+
+### Project Card
+
+`--surface` fill, 1px `--line` border, 2px radius, 1.4rem padding, flex column. Top row: sans 650 1.2rem title + status chip (wrapping). Body: sans 0.95rem `--card-body`. Stack line: mono 0.78rem `--muted`, pushed to the bottom. Links row: wrapping row of 0.88rem 600 links on `--surface-2` with 1px line border; hover turns border and text amber; 2.5rem tall desktop / 2.75rem mobile. Hover or `:focus-within` raises a hard `4px 4px 0 var(--line-strong)` shadow and `--line-strong` border. The pending variant (`card--pending`) uses a dashed border, transparent fill, no links, and no hover shadow.
+
+### Status Chips
+
+Pixel uppercase labels, 0.82rem 700, `1px solid currentColor` border, 2px radius, `white-space: nowrap`: `chip--live` = `--ok`, `chip--soon` = `--accent`, `chip--dev` = `--info`. Text pairs: Publicado/Live, Pronto/Soon, En desarrollo/In dev, Experimental/Experimental.
+
+### Section Head & Group Subhead
+
+Section head is a wrapping `space-between` row: pixel H2 with amber section number, and a sans `--muted` one-line subtitle. The in-development group is introduced by a mono subhead (`// en desarrollo — código en GitHub`), not a second H2.
+
+### About & Contact
+
+About: pixel H2 + one sans 1.1rem `--card-body` paragraph capped at 34rem. Contact: pixel H2 + sans `--muted` lead + the form.
+
+### Contact Form
+
+`id="contact-form"`, fields `name` / `email` / `message` (sans labels 0.9rem 600; inputs and textarea on `--surface`, 1px line border, 2px radius, 0.7rem .85rem padding, amber 2px focus ring at 1px offset; textarea min-height 8rem). A visually hidden honeypot paragraph (`.hp`, clipped off-screen, `aria-hidden`, `tabindex="-1"`) carries `name="honeypot"`. Submit is the amber primary button (`id="contact-send"`); status is a separate `<p id="contact-status" role="status" aria-live="polite">` with `min-height: 1.5rem`, `--muted` at rest, `form-status--ok` in `--ok`, `form-status--err` in `--accent`. `static/js/contact.js` keeps the existing behaviour: POST `application/x-www-form-urlencoded` with fields `name`, `email`, `message`, `honeypot`, `_formLoadedAt` to the n8n webhook, `credentials: 'omit'`, 15s abort timer, client validation (name ≥ 2 chars, email regex, message ≥ 10 chars, empty honeypot), `403`-specific message, status text set via `textContent` only. Messages are sentence case in both languages.
+
+### Footer
+
+1px `--line` top border, mono 0.8rem `--muted` line: `© 2026 Jesús Briceño · sin cookies · sin rastreadores` / `… no cookies · no trackers`.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** keep every word Silkscreen, and keep it to exactly two sizes — the display clamp (clamp(1.5rem, 5.2vw, 3.4rem)) and the one text size (0.75rem). Build hierarchy from dust tokens and letterspacing.
-- **Do** express rank as the depth ladder: one dust token darker + wider tracking per step back, drift reserved for dust.
-- **Do** keep the front plane still; the caret's steps(1) blink is the only motion allowed there.
-- **Do** reserve amber for signal — caret, active language, hover/focus probe, focus ring, selection.
-- **Do** keep focus-visible affordances exactly as shipped: 1px solid amber outline, 4px offset.
-- **Do** shed letterspacing steps (never brightness steps) below 640px, and honor `prefers-reduced-motion` by freezing dust and caret.
-- **Do** ship self-hosted assets only (woff2 with `font-display: swap`); zero external scripts, trackers, or cookies.
+- **Do** keep every reading string in the system sans or mono stacks; reserve Silkscreen for the six roles listed in Retro accents.
+- **Do** keep chips and tags at 0.8rem or larger (shipped: 0.82rem / 0.85rem) and let the card top row wrap instead of shrinking them.
+- **Do** use the 2px radius token for cards, buttons, inputs, chips, tags and links, and keep the avatar square (0px).
+- **Do** use hard, unblurred offset shadows only as the documented pixel cue (avatar always; cards/primary button on hover/focus); never blurred shadows.
+- **Do** use the amber caret after the name with `steps(1)` at 1.1s, and keep it still and lit under `prefers-reduced-motion`.
+- **Do** separate surfaces with 1px `--line` / `--line-strong` borders and the surface steps.
+- **Do** keep every visible string as an ES/EN `[data-lang]` sibling pair; keep the language switch options out of `[data-lang]` so both stay visible, with the active one highlighted via `html[lang]`.
+- **Do** keep all CSS in `static/css/site.css` and all JS in `static/js/*.js` — no inline styles, scripts, `<style>` blocks or event-handler attributes (CSP).
+- **Do** keep the pixel font files self-hosted with `font-display: swap` and the `ui-monospace` fallback.
 
 ### Don't:
 
-- **Don't** introduce cards, boxes, borders, rules, dividers, or rounded corners — enclosure never.
-- **Don't** add a second typeface, a third size, or heavier weights as hierarchy.
-- **Don't** use amber for resting text, decoration, or fills beyond the sanctioned selection state.
-- **Don't** use shadows as elevation or lift; the only shadows in this world are emissive glows.
-- **Don't** animate the front plane — no entrance animations, no hover motion on content, no drifting text.
-- **Don't** fade ranks with opacity; step them with the dust ladder so glyphs stay crisp.
-- **Don't** underline links or wrap them in containers.
+- **Don't** set body copy, card titles, descriptions, buttons, nav, form text or the footer in Silkscreen.
+- **Don't** add scanlines, flicker, glitch, dust/parallax or any second animation; the caret blink is the only motion.
+- **Don't** use radius above 2px on components or make the avatar a circle.
+- **Don't** use blurred shadows, gradients as decoration, or amber as a resting text color or large fill.
+- **Don't** hide the navigation on mobile; it must stay reachable in the header (wrapped second row).
+- **Don't** show a link for a project that is not published (Universo Invisible is `Pronto/Soon`, dashed card, no link).
+- **Don't** reintroduce inline `style`/`script`, external requests, fonts, trackers or cookies.
+
+## Accessibility
+
+- **Contrast:** ink on bg ≈ 15:1; `--card-body` on surface ≈ 11:1; muted on surface/bg ≥ 4.5:1; amber on bg ≈ 9:1; `--accent-ink` on amber ≈ 9:1; `--ok` and `--info` chips on surface ≥ 7:1.
+- **Focus:** global `:focus-visible` is a 2px solid amber outline with 3px offset and 2px radius; inputs use a 2px amber outline at 1px offset. Focus is never removed.
+- **Touch targets:** 44px minimum height on nav links, buttons, language switch, mark and (on mobile) project links.
+- **Semantics:** one `<h1>` (the name), `<h2>` per section, `<h3>` per project card, `<article>` per card, `<nav>` with a bilingual `aria-label`, footer landmark, form labels bound with `for`, `role="status"` + `aria-live="polite"` on the form status, `aria-hidden` on the decorative caret and section numbers, `role="img"` + bilingual label on the initials avatar, `aria-checked` synced on the `role="switch"` language control, `<html lang>` updated by `lang.js`.
+- **Honeypot:** hidden visually and from assistive tech (`clip`, `aria-hidden`, `tabindex="-1"`) while remaining in the form for bots.
+- **Reduced motion:** `prefers-reduced-motion: reduce` removes the caret animation (caret stays lit), collapses transitions and disables smooth scrolling.
+- **Zoom/reflow:** single column at 390px with no horizontal scrolling; text-based layout wraps rather than clips.
+
+## CSP & Performance
+
+- **CSP shipped by nginx:** `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://n8n.jesusjbriceno.dev; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`. Therefore: no inline `<script>`, no `<style>`, no `style="…"` attributes, no `on*` handlers — all CSS in `static/css/site.css`, all JS in `static/js/lang.js` and `static/js/contact.js`. The favicon is an inline `data:image/svg+xml` URI, which `img-src data:` allows.
+- **Assets:** one stylesheet, two small scripts, two woff2 files (only loaded on pages that use the pixel face — this one), one HTML page. No build step, no framework, no external requests at load time; the only network request is the contact form POST to the n8n webhook on submit.
+- **Fonts:** self-hosted Silkscreen 400/700 with `font-display: swap` and `ui-monospace` fallback; system sans/mono stacks need no download.
+- **Bilingual:** no reload, no extra requests; `lang.js` toggles `hidden` on `[data-lang]` pairs and persists the choice in `localStorage` (`jbdev-lang`), defaulting to the browser language with Spanish fallback.

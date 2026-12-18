@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML/CSS (+ minimal JS for language switch). Confirmed by user — no build step, no framework, deployed as static files behind Nginx on Coolify (Hostinger VPS).
+Static HTML/CSS (+ minimal JS for the language switch and the contact form). Confirmed by user — no build step, no framework, deployed as static files behind Nginx on Coolify (Hostinger VPS). Reading text uses the system sans/mono stacks; the self-hosted Silkscreen woff2 is kept as a pixel accent on display elements only.
 
 ## Users
 
@@ -31,10 +31,10 @@ A personal statement, not a product pitch. The differentiator is the person: cur
 
 ## Capabilities and Constraints
 
-- Single landing page (no multi-page site for now).
+- Single landing page (no multi-page site for now), including the personal projects section.
 - Language switch ES/EN without page reload or with trivial reload; hreflang-ready markup.
 - No tracking, no cookies, no external scripts.
-- No invented claims: no job titles, employers, years of experience, projects, or testimonials may be fabricated. Copy is limited to confirmed facts and honest self-description.
+- No invented claims: no job titles, employers, years of experience, project descriptions, metrics or testimonials may be fabricated. Copy is limited to confirmed facts and honest self-description; projects may only be listed from the confirmed list in Evidence on Hand.
 
 ## Brand Commitments
 
@@ -44,7 +44,15 @@ A personal statement, not a product pitch. The differentiator is the person: cur
 
 ## Evidence on Hand
 
-- Real identity and links (above). No portfolio pieces, photos, or logos provided yet. Absence: any project list, metrics, or testimonials must NOT be fabricated to fill sections.
+- Real identity and links (above).
+- Confirmed personal projects (from the user's request and their public READMEs), listed on the site in the Projects section:
+  - **Mi Amigo Invisible** — https://miamigoinvisible.es — published (live). Free gift-exchange draws, no sign-up.
+  - **Camino de Clase** — https://caminodeclase.es — published (live); source https://github.com/jesusjbriceno/refuerzo-estudios — 4th-year ESO Physics with interactive simulations.
+  - **Universo Invisible** — universo-invisible.es — **pending publication** (NOT live yet; returned 521/502 at research time). Shown as "Pronto / Soon" with no link until the domain is published.
+  - **CAD Viewer** — https://github.com/jesusjbriceno/cad-viewer — in development; read-only web CAD viewer.
+  - **RAG API** — https://github.com/jesusjbriceno/rag-api — in development; private multi-client RAG service.
+  - **Invisible Engine** — https://github.com/jesusjbriceno/invisible-engine — experimental; web engine to walk through spaces from photos/renders.
+- No avatar photo, logo files, metrics or testimonials provided yet: the hero uses the initials "JB" in a pixel frame, and metrics/testimonials must NOT be fabricated to fill sections.
 
 ## Product Principles
 
