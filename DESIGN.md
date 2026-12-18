@@ -179,7 +179,7 @@ The palette is a dark technical stack: near-black ground, cool neutral surfaces,
 
 ### Primary
 
-- **Signal Amber** (`--accent`, #e8a33d): the only accent in the system, reserved for signal. It colors the caret, the active language option, section numbers, the kicker, the avatar frame and initials, the soon-status chip, the primary button, the error status text, hover/focus borders on links, and the `:focus-visible` ring. Its hover step is **Amber Hover** (`--accent-hover`, #f0b456); `--accent-ink` (#1a1206) is the text color placed on amber fills; **Amber Deep** (`--accent-deep`, #8a5f1c) is the hard pixel shadow cast by the avatar frame and the primary button on hover/focus.
+- **Signal Amber** (`--accent`, #e8a33d): the only accent in the system, reserved for signal. It colors the caret, the active language option, section numbers, the kicker, the avatar frame, the soon-status chip, the primary button, the error status text, hover/focus borders on links, and the `:focus-visible` ring. Its hover step is **Amber Hover** (`--accent-hover`, #f0b456); `--accent-ink` (#1a1206) is the text color placed on amber fills; **Amber Deep** (`--accent-deep`, #8a5f1c) is the hard pixel shadow cast by the avatar frame and the primary button on hover/focus.
 - **Live Green** (`--ok`, #6fcf8a): the "Publicado / Live" status chip and the success form status.
 - **Info Blue** (`--info`, #8fb4ff): the "En desarrollo / In dev" and "Experimental" status chips.
 
@@ -259,8 +259,7 @@ Retro/pixel art is an **accent over a readable base** (S1 amendment, L6). These 
 2. The name H1 (the large display clamp, 700).
 3. The three section H2 titles (`Proyectos`, `Sobre mí`, `Contacto` — heading clamp, 700).
 4. The section numbers `01 / 02 / 03` (0.9rem, 400, amber).
-5. The avatar initials `JB` inside the avatar frame (2rem desktop / 1.5rem mobile, 700, amber).
-6. Status chips (`Publicado/Live`, `Pronto/Soon`, `En desarrollo/In dev`, `Experimental` — 0.82rem, 700) and area tags (0.85rem, 400).
+5. Status chips (`Publicado/Live`, `Pronto/Soon`, `En desarrollo/In dev`, `Experimental` — 0.82rem, 700) and area tags (0.85rem, 400).
 
 **Minimum size:** chips and tags never go below ~0.8rem (13px); the shipped values are 0.82rem and 0.85rem. If a chip label grows, give it room by wrapping the card top row — never shrink the label.
 
@@ -282,11 +281,11 @@ Sticky top bar with the mark, three section links and the language switch. Mark 
 
 ### Language Switch
 
-`ES · EN`, always both visible, 44px tall, mono 600 0.8rem, surface fill, 1px line border, 2px radius. The **active** language is highlighted in amber by CSS alone: `html[lang="es"] .lang__opt--es` / `html[lang="en"] .lang__opt--en`; the separator dot is `--line-strong`. Shipped as `<button id="lang-switch" role="switch" aria-checked>`; `static/js/lang.js` flips visibility of every `[data-lang]` node via `hidden`, updates `html[lang]` and `aria-checked`, persists the choice in `localStorage` (`jbdev-lang`) and defaults to the browser language with Spanish fallback. Every visible string in the page exists as an ES/EN sibling pair (the switch pair itself and the avatar initials are language-neutral and intentionally outside `[data-lang]`).
+`ES · EN`, always both visible, 44px tall, mono 600 0.8rem, surface fill, 1px line border, 2px radius. The **active** language is highlighted in amber by CSS alone: `html[lang="es"] .lang__opt--es` / `html[lang="en"] .lang__opt--en`; the separator dot is `--line-strong`. Shipped as `<button id="lang-switch" role="switch" aria-checked>`; `static/js/lang.js` flips visibility of every `[data-lang]` node via `hidden`, updates `html[lang]` and `aria-checked`, persists the choice in `localStorage` (`jbdev-lang`) and defaults to the browser language with Spanish fallback. Every visible string in the page exists as an ES/EN sibling pair (the switch pair itself is language-neutral and intentionally outside `[data-lang]`; the avatar `alt` is bilingual in one string).
 
 ### Hero, Avatar and Caret
 
-Two-column hero. The avatar is a 7.5rem square pixel frame (5rem mobile): 2px amber border, no radius, dark gradient fill, hard amber-deep shadow, pixel "JB" initials, `role="img"` with a bilingual label. A future photo replaces the `<span class="avatar">` with a single `<img class="avatar" ...>` (CSP `img-src 'self'`); the class keeps the pixel frame, and `object-fit: cover` is already set. The H1 carries the name in pixel uppercase with the amber caret after it. Below it: lead paragraph, area tags, and the action row (amber primary "Ver proyectos" anchor + outline GitHub/LinkedIn buttons).
+Two-column hero. The avatar is a 7.5rem square pixel frame (5rem mobile): 2px amber border, no radius, hard amber-deep shadow, holding the illustrated portrait `<img class="avatar" src="/img/avatar.webp">` (320×320 WebP, ~21 KB, cropped from the owner's character sheet; `object-fit: cover`; CSP `img-src 'self'`). Its `alt` is "Jesús Briceño (ilustración · illustration)". The gradient fill only shows while the image loads. The H1 carries the name in pixel uppercase with the amber caret after it. Below it: lead paragraph, area tags, and the action row (amber primary "Ver proyectos" anchor + outline GitHub/LinkedIn buttons).
 
 ### Area Tags
 
@@ -349,7 +348,7 @@ About: pixel H2 + one sans 1.1rem `--card-body` paragraph capped at 34rem. Conta
 - **Contrast:** ink on bg ≈ 15:1; `--card-body` on surface ≈ 11:1; muted on surface/bg ≥ 4.5:1; amber on bg ≈ 9:1; `--accent-ink` on amber ≈ 9:1; `--ok` and `--info` chips on surface ≥ 7:1.
 - **Focus:** global `:focus-visible` is a 2px solid amber outline with 3px offset and 2px radius; inputs use a 2px amber outline at 1px offset. Focus is never removed.
 - **Touch targets:** 44px minimum height on nav links, buttons, language switch, mark and (on mobile) project links.
-- **Semantics:** one `<h1>` (the name), `<h2>` per section, `<h3>` per project card, `<article>` per card, `<nav>` with a bilingual `aria-label`, footer landmark, form labels bound with `for`, `role="status"` + `aria-live="polite"` on the form status, `aria-hidden` on the decorative caret and section numbers, `role="img"` + bilingual label on the initials avatar, `aria-checked` synced on the `role="switch"` language control, `<html lang>` updated by `lang.js`.
+- **Semantics:** one `<h1>` (the name), `<h2>` per section, `<h3>` per project card, `<article>` per card, `<nav>` with a bilingual `aria-label`, footer landmark, form labels bound with `for`, `role="status"` + `aria-live="polite"` on the form status, `aria-hidden` on the decorative caret and section numbers, a descriptive bilingual `alt` on the avatar image, `aria-checked` synced on the `role="switch"` language control, `<html lang>` updated by `lang.js`.
 - **Honeypot:** hidden visually and from assistive tech (`clip`, `aria-hidden`, `tabindex="-1"`) while remaining in the form for bots.
 - **Reduced motion:** `prefers-reduced-motion: reduce` removes the caret animation (caret stays lit), collapses transitions and disables smooth scrolling.
 - **Zoom/reflow:** single column at 390px with no horizontal scrolling; text-based layout wraps rather than clips.

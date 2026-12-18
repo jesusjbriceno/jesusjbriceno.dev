@@ -3,7 +3,7 @@
    Base direction: design/web-redesign/02-oscuro-tecnico.html.
    Readable dark technical one-pager; retro/pixel art kept as an accent:
    - Silkscreen ONLY on: header mark, name H1, section H2 titles,
-     section numbers, avatar initials, status chips and area tags.
+     section numbers, status chips and area tags.
    - Amber caret after the name (steps(1) blink, still under reduced motion).
    - Pixel frame on the avatar and hard, unblurred offset shadows as a
      hover/focus cue on cards and the primary button.
@@ -186,7 +186,7 @@ html[lang="en"] .lang__opt--en { color: var(--accent); }
 }
 
 /* Pixel frame: square corners, 2px amber border, hard offset shadow.
-   A future photo keeps the .avatar class (<img class="avatar" ...>). */
+   The avatar is an <img class="avatar"> (illustrated portrait, /img/avatar.webp). */
 .avatar {
   width: 7.5rem;
   height: 7.5rem;
