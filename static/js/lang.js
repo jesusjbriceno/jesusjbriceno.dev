@@ -1,5 +1,5 @@
 /* Language switch for jesusjbriceno.dev
-   Two languages live in the same document; the DIP switch flips visibility.
+   Two languages live in the same document; the language switch flips visibility.
    Preference persists in localStorage; default follows the browser. */
 (function () {
   "use strict";

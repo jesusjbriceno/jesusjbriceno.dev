@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jesús Briceño — Desarrollador</title>
+<style>
+  :root {
+    --bg: #0e0f12;
+    --surface: #16181d;
+    --surface-2: #1d2027;
+    --line: #2a2e37;
+    --ink: #eceae4;
+    --muted: #a6a49d;
+    --accent: #e8a33d;
+    --accent-ink: #1a1206;
+    --ok: #6fcf8a;
+    --info: #8fb4ff;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.6 var(--sans); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+  .mono { font-family: var(--mono); }
+
+  header.site { position: sticky; top: 0; z-index: 5; background: rgba(14,15,18,.85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.site .wrap { display: flex; align-items: center; gap: 1.75rem; min-height: 3.75rem; }
+  .mark { font: 600 .95rem var(--mono); text-decoration: none; margin-right: auto; }
+  .mark span { color: var(--accent); }
+  nav.main ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+  nav.main a { color: var(--muted); text-decoration: none; font-size: .95rem; padding: .5rem 0; }
+  nav.main a:hover { color: var(--ink); }
+  .lang { font: 600 .8rem var(--mono); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: .4rem; padding: 0 .7rem; min-height: 2.25rem; cursor: pointer; }
+  .lang:hover { border-color: var(--muted); }
+
+  .hero { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; padding: 5.5rem 0 4.5rem; }
+  .avatar { width: 7.5rem; height: 7.5rem; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(140deg, #2a2e37, #1d2027); border: 2px solid var(--accent); font: 600 2rem var(--mono); color: var(--accent); }
+  .kicker { font: 500 .85rem var(--mono); color: var(--accent); margin: 0 0 .5rem; }
+  .hero h1 { font: 700 clamp(2.4rem, 5.5vw, 4rem)/1.05 var(--sans); margin: 0 0 1rem; letter-spacing: -.02em; }
+  .hero .lead { font-size: 1.2rem; color: var(--muted); max-width: 40rem; margin: 0 0 1.5rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0 0 2rem; padding: 0; }
+  .tags li { font: .8rem var(--mono); color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); padding: .3rem .65rem; border-radius: .35rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1.15rem; border-radius: .5rem; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: .95rem; cursor: pointer; }
+  .btn:hover { border-color: var(--muted); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn.primary:hover { background: #f0b456; }
+
+  section { padding: 4rem 0; border-top: 1px solid var(--line); }
+  .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; margin-bottom: 2rem; }
+  h2 { font: 700 1.9rem/1.2 var(--sans); margin: 0; letter-spacing: -.01em; }
+  h2 .mono { color: var(--accent); font-size: 1rem; font-weight: 500; margin-right: .5rem; }
+  .section-head p { margin: 0; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; padding: 1.4rem; transition: border-color .15s; }
+  .card:hover { border-color: #3d4350; }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; }
+  .card h3 { font: 650 1.2rem/1.3 var(--sans); margin: 0; }
+  .chip { font: 600 .72rem var(--mono); text-transform: uppercase; letter-spacing: .05em; padding: .2rem .5rem; border-radius: .3rem; border: 1px solid currentColor; white-space: nowrap; }
+  .chip.live { color: var(--ok); }
+  .chip.soon { color: var(--accent); }
+  .chip.dev { color: var(--info); }
+  .card p { margin: 0 0 1rem; color: #cfccc4; font-size: .95rem; }
+  .card .stack { font: .78rem/1.5 var(--mono); color: var(--muted); margin-top: auto; margin-bottom: 1rem; }
+  .card .links { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .card .links a { font-size: .88rem; font-weight: 600; text-decoration: none; padding: .45rem .7rem; border-radius: .4rem; background: var(--surface-2); border: 1px solid var(--line); }
+  .card .links a:hover { border-color: var(--accent); color: var(--accent); }
+  .card.pending { border-style: dashed; background: transparent; }
+  .subhead { font: 500 .85rem var(--mono); color: var(--muted); margin: 2.5rem 0 1rem; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .about p { color: #cfccc4; font-size: 1.1rem; max-width: 34rem; }
+  form { display: grid; gap: 1rem; }
+  label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: .35rem; }
+  input, textarea { width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; padding: .7rem .85rem; }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  textarea { min-height: 8rem; resize: vertical; }
+  .form-status { min-height: 1.5rem; margin: 0; color: var(--muted); font-size: .9rem; }
+  .social { display: flex; gap: .75rem; margin-top: 1.5rem; }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font: .8rem var(--mono); }
+
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    nav.main { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 3rem 0; gap: 1.25rem; }
+    .avatar { width: 5rem; height: 5rem; font-size: 1.4rem; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="mark" href="#top">jesusjbriceno<span>.dev</span></a>
+    <nav class="main" aria-label="Principal">
+      <ul>
+        <li><a href="#proyectos" data-en="Projects">Proyectos</a></li>
+        <li><a href="#sobre-mi" data-en="About">Sobre mí</a></li>
+        <li><a href="#contacto" data-en="Contact">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="lang" type="button" id="lang" aria-label="Switch to English"><strong>ES</strong> · EN</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div class="avatar" role="img" aria-label="Avatar de Jesús Briceño (pendiente de foto)">JB</div>
+      <div>
+        <p class="kicker" data-en="// developer, always learning">// desarrollador, siempre aprendiendo</p>
+        <h1>Jesús Briceño</h1>
+        <p class="lead" data-en="I like understanding how things work on the inside — and breaking them to see why they break. Web, backend, infrastructure and, lately, a lot of AI.">Me gusta entender cómo funcionan las cosas por dentro — y romperlas para ver por qué se rompen. Web, backend, infraestructura y, últimamente, mucha IA.</p>
+        <ul class="tags" aria-label="Áreas">
+          <li data-en="web development">desarrollo web</li>
+          <li>backend &amp; APIs</li>
+          <li>docker · linux</li>
+          <li data-en="AI">IA</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="#proyectos" data-en="See projects">Ver proyectos</a>
+          <a class="btn" href="https://github.com/jesusjbriceno" rel="noopener me">GitHub ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/jesusjbriceno/" rel="noopener me">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span class="mono">01</span><span data-en="Projects">Proyectos</span></h2>
+        <p data-en="Published products and work in progress.">Productos publicados y trabajo en marcha.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><h3>Mi Amigo Invisible</h3><span class="chip live" data-en="Live">Publicado</span></div>
+          <p data-en="Free gift-exchange draws: invite your group by email without sign-up, add optional restrictions and send each person their match through a unique, secure link.">Sorteos de amigo invisible gratuitos: invita al grupo por correo sin registro, añade restricciones opcionales y envía a cada persona su asignación con un enlace único y seguro.</p>
+          <div class="stack">astro · es/en</div>
+          <div class="links"><a href="https://miamigoinvisible.es" rel="noopener" data-en="Visit ↗">Visitar ↗</a></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>Camino de Clase</h3><span class="chip live" data-en="Live">Publicado</span></div>
+          <p data-en="An illustrated school to learn 4th-year ESO Physics with free interactive simulations, no account needed: seven simulations and seven challenges.">Un instituto ilustrado para aprender Física de 4.º de ESO con simulaciones interactivas gratuitas y sin cuenta: siete simulaciones y siete retos.</p>
+          <div class="stack">html · css · javascript · svg · offline</div>
+          <div class="links">
+            <a href="https://caminodeclase.es" rel="noopener" data-en="Visit ↗">Visitar ↗</a>
+            <a href="https://github.com/jesusjbriceno/refuerzo-estudios" rel="noopener" data-en="Source ↗">Código ↗</a>
+          </div>
+        </article>
+        <article class="card pending">
+          <div class="card-top"><h3>Universo Invisible</h3><span class="chip soon" data-en="Soon">Pronto</span></div>
+          <p data-en="In preparation. It will be published at universo-invisible.es.">En preparación. Se publicará en universo-invisible.es.</p>
+        </article>
+      </div>
+
+      <p class="subhead" data-en="// in development — source on GitHub">// en desarrollo — código en GitHub</p>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><h3>CAD Viewer</h3><span class="chip dev" data-en="In dev">En desarrollo</span></div>
+          <p data-en="Read-only web CAD viewer: DWG/DXF drawings and STL/OBJ models in the browser, no server and no upload. Embeddable in Vue or React.">Visor CAD web de solo lectura: planos DWG/DXF y modelos STL/OBJ en el navegador, sin servidor ni subida. Integrable en Vue o React.</p>
+          <div class="stack">typescript · wasm · three.js · vue · react</div>
+          <div class="links"><a href="https://github.com/jesusjbriceno/cad-viewer" rel="noopener" data-en="Repository ↗">Repositorio ↗</a></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>RAG API</h3><span class="chip dev" data-en="In dev">En desarrollo</span></div>
+          <p data-en="Private, standalone, multi-client RAG service behind an authenticated HTTP contract, with local embeddings and vector search.">Servicio RAG privado, independiente y multicliente, con contrato HTTP autenticado, embeddings locales y búsqueda vectorial.</p>
+          <div class="stack">c# · .net · postgres + pgvector · llama.cpp</div>
+          <div class="links"><a href="https://github.com/jesusjbriceno/rag-api" rel="noopener" data-en="Repository ↗">Repositorio ↗</a></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><h3>Invisible Engine</h3><span class="chip dev">Experimental</span></div>
+          <p data-en="Web engine to walk through spaces built from photos or renders, with a visual editor (Studio) to create and export scenes.">Motor web para recorrer espacios a partir de fotografías o renders, con un editor visual (Studio) para crear y exportar escenarios.</p>
+          <div class="stack">typescript · html · node.js</div>
+          <div class="links"><a href="https://github.com/jesusjbriceno/invisible-engine" rel="noopener" data-en="Repository ↗">Repositorio ↗</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div class="about" id="sobre-mi">
+        <h2><span class="mono">02</span><span data-en="About">Sobre mí</span></h2>
+        <p data-en="I'm a developer passionate about my work. I work with different technologies and I love learning and researching in software development and AI.">Soy un desarrollador apasionado por lo que hace. Trabajo con tecnologías distintas y me encanta aprender e investigar en el mundo del desarrollo y la IA.</p>
+      </div>
+      <div id="contacto">
+        <h2><span class="mono">03</span><span data-en="Contact">Contacto</span></h2>
+        <p style="color:var(--muted)" data-en="A project, an idea or just to say hi. I reply by email.">Un proyecto, una idea o simplemente saludar. Respondo por correo.</p>
+        <form id="form" novalidate>
+          <div><label for="n" data-en="Name">Nombre</label><input id="n" autocomplete="name" required></div>
+          <div><label for="e">Email</label><input id="e" type="email" autocomplete="email" required></div>
+          <div><label for="m" data-en="Message">Mensaje</label><textarea id="m" required></textarea></div>
+          <div><button class="btn primary" type="submit" data-en="Send message">Enviar mensaje</button></div>
+          <p class="form-status" role="status" aria-live="polite" id="st"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" data-en="© 2026 Jesús Briceño · no cookies · no trackers">© 2026 Jesús Briceño · sin cookies · sin rastreadores</div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById("lang");
+  var es = true;
+  btn.addEventListener("click", function () {
+    es = !es;
+    document.documentElement.lang = es ? "es" : "en";
+    document.querySelectorAll("[data-en]").forEach(function (el) {
+      if (!el.dataset.es) el.dataset.es = el.textContent;
+      el.textContent = es ? el.dataset.es : el.dataset.en;
+    });
+    btn.innerHTML = es ? "<strong>ES</strong> · EN" : "ES · <strong>EN</strong>";
+    btn.setAttribute("aria-label", es ? "Switch to English" : "Cambiar a español");
+  });
+  document.getElementById("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    document.getElementById("st").textContent = es
+      ? "Prototipo: el envío real se conecta en la implementación."
+      : "Prototype: the real submission is wired up in the implementation.";
+  });
+})();
+</script>
+</body>
+</html>
