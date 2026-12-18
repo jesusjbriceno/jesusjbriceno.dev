@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jesús Briceño — Desarrollador</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #1c1b19;
+    --muted: #5a5750;
+    --line: #e4e0d7;
+    --accent: #8f5300;
+    --accent-soft: #f6ead6;
+    --ok: #2f6b3a;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 var(--sans); }
+  a { color: var(--accent); text-underline-offset: .2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  header.site { border-bottom: 1px solid var(--line); }
+  header.site .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 4rem; }
+  .mark { font: 600 1rem var(--sans); color: var(--ink); text-decoration: none; margin-right: auto; }
+  nav.main ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  nav.main a { color: var(--muted); text-decoration: none; font-size: .95rem; padding: .5rem 0; }
+  nav.main a:hover { color: var(--ink); }
+  .lang { font: 600 .85rem var(--sans); background: none; border: 1px solid var(--line); border-radius: 999px; padding: .35rem .75rem; color: var(--ink); cursor: pointer; min-height: 2.25rem; }
+  .lang:hover { border-color: var(--muted); }
+
+  .intro { padding: 5rem 0 3.5rem; }
+  .intro h1 { font: 500 clamp(2.4rem, 6vw, 3.6rem)/1.1 var(--serif); margin: 0 0 1rem; letter-spacing: -.01em; }
+  .intro .lead { font-size: 1.25rem; color: var(--muted); max-width: 36rem; margin: 0 0 1.75rem; }
+  .intro .lead strong { color: var(--ink); font-weight: 600; }
+  .areas { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0 0 2rem; }
+  .areas li { font-size: .9rem; padding: .3rem .75rem; border-radius: 999px; background: var(--accent-soft); color: #5e3700; }
+  .cta { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; }
+  .btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: .5rem; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; border: 0; font-size: 1rem; cursor: pointer; }
+  .btn:hover { background: #000; }
+
+  section { padding: 3rem 0; border-top: 1px solid var(--line); }
+  h2 { font: 500 1.9rem/1.2 var(--serif); margin: 0 0 .5rem; }
+  .section-lead { color: var(--muted); margin: 0 0 2rem; }
+  h3.group { font: 600 .8rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+
+  .project { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+  .project:last-child { border-bottom: 0; }
+  .project-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
+  .project h4 { font: 500 1.45rem/1.3 var(--serif); margin: 0; }
+  .status { font-size: .8rem; font-weight: 600; display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); }
+  .status::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+  .status.live { color: var(--ok); }
+  .status.soon { color: var(--accent); }
+  .project p { margin: .5rem 0 .75rem; max-width: 40rem; }
+  .stack { font-size: .9rem; color: var(--muted); margin: 0 0 .75rem; }
+  .links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-weight: 600; font-size: .95rem; }
+  .links a { padding: .4rem 0; }
+  .project.pending h4 { color: var(--muted); }
+
+  .about p { max-width: 38rem; }
+  form { display: grid; gap: 1rem; max-width: 34rem; }
+  label { font-weight: 600; font-size: .95rem; display: block; margin-bottom: .35rem; }
+  input, textarea { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1px solid #cfc9bd; border-radius: .5rem; padding: .7rem .85rem; }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  textarea { min-height: 8rem; resize: vertical; }
+  .form-status { min-height: 1.5rem; margin: 0; color: var(--muted); }
+  .social { display: flex; gap: 1.5rem; margin-top: 2rem; font-weight: 600; }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 640px) {
+    nav.main { display: none; }
+    .intro { padding: 3rem 0 2.5rem; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="mark" href="#top">Jesús Briceño</a>
+    <nav class="main" aria-label="Principal" data-en-label="Main">
+      <ul>
+        <li><a href="#proyectos" data-en="Projects">Proyectos</a></li>
+        <li><a href="#sobre-mi" data-en="About">Sobre mí</a></li>
+        <li><a href="#contacto" data-en="Contact">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="lang" type="button" id="lang" aria-label="Switch to English">EN</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Jesús Briceño</h1>
+      <p class="lead" data-en-html="<strong>Developer, always learning.</strong> I like understanding how things work on the inside — and breaking them to see why they break.">
+        <strong>Desarrollador, siempre aprendiendo.</strong> Me gusta entender cómo funcionan las cosas por dentro — y romperlas para ver por qué se rompen.
+      </p>
+      <ul class="areas" aria-label="Áreas">
+        <li data-en="Web development">Desarrollo web</li>
+        <li>Backend &amp; APIs</li>
+        <li data-en="Infrastructure · Docker · Linux">Infraestructura · Docker · Linux</li>
+        <li data-en="Artificial intelligence">Inteligencia artificial</li>
+      </ul>
+      <div class="cta">
+        <a class="btn" href="#proyectos" data-en="See projects">Ver proyectos</a>
+        <a href="#contacto" data-en="Get in touch">Escríbeme</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <h2 data-en="Personal projects">Proyectos personales</h2>
+      <p class="section-lead" data-en="Things I build in my own time: some already published, others in progress.">Cosas que construyo por mi cuenta: unas ya publicadas, otras en marcha.</p>
+
+      <h3 class="group" data-en="Published">Publicados</h3>
+      <article class="project">
+        <div class="project-head">
+          <h4>Mi Amigo Invisible</h4>
+          <span class="status live" data-en="Live">Publicado</span>
+        </div>
+        <p data-en="Free platform to organise gift exchanges: create the draw, invite the group by email without sign-up, add optional restrictions and send each person their match through a unique, secure link.">Plataforma gratuita para organizar sorteos de amigo invisible: crea el sorteo, invita al grupo por correo sin registro, añade restricciones opcionales y envía a cada persona su asignación con un enlace único y seguro.</p>
+        <p class="stack">Astro · ES/EN</p>
+        <div class="links"><a href="https://miamigoinvisible.es" rel="noopener">miamigoinvisible.es ↗</a></div>
+      </article>
+      <article class="project">
+        <div class="project-head">
+          <h4>Camino de Clase</h4>
+          <span class="status live" data-en="Live">Publicado</span>
+        </div>
+        <p data-en="An illustrated school to learn 4th-year ESO Physics through free interactive simulations, no account needed: seven simulations and seven challenges.">Un instituto ilustrado para aprender Física de 4.º de ESO con simulaciones interactivas gratuitas y sin cuenta: siete simulaciones y siete retos.</p>
+        <p class="stack" data-en="HTML · CSS · JavaScript · SVG · works offline · open source">HTML · CSS · JavaScript · SVG · funciona sin conexión · código abierto</p>
+        <div class="links">
+          <a href="https://caminodeclase.es" rel="noopener">caminodeclase.es ↗</a>
+          <a href="https://github.com/jesusjbriceno/refuerzo-estudios" rel="noopener" data-en="Source ↗">Código ↗</a>
+        </div>
+      </article>
+      <article class="project pending">
+        <div class="project-head">
+          <h4>Universo Invisible</h4>
+          <span class="status soon" data-en="Coming soon">Próximamente</span>
+        </div>
+        <p data-en="In preparation. It will live at universo-invisible.es.">En preparación. Vivirá en universo-invisible.es.</p>
+      </article>
+
+      <h3 class="group" data-en="In development · on GitHub">En desarrollo · en GitHub</h3>
+      <article class="project">
+        <div class="project-head">
+          <h4>CAD Viewer</h4>
+          <span class="status" data-en="In development">En desarrollo</span>
+        </div>
+        <p data-en="Read-only web CAD viewer: opens DWG/DXF drawings and STL/OBJ models in the browser, no server and no upload. Embeddable as a Vue or React component.">Visor CAD web de solo lectura: abre planos DWG/DXF y modelos STL/OBJ en el navegador, sin servidor ni subida. Integrable como componente Vue o React.</p>
+        <p class="stack">TypeScript · WebAssembly · three.js · Vue · React</p>
+        <div class="links"><a href="https://github.com/jesusjbriceno/cad-viewer" rel="noopener" data-en="View on GitHub ↗">Ver en GitHub ↗</a></div>
+      </article>
+      <article class="project">
+        <div class="project-head">
+          <h4>RAG API</h4>
+          <span class="status" data-en="In development">En desarrollo</span>
+        </div>
+        <p data-en="Private, standalone, multi-client RAG service behind an authenticated HTTP contract, with local embeddings and vector search.">Servicio RAG privado, independiente y multicliente, con contrato HTTP autenticado, embeddings locales y búsqueda vectorial.</p>
+        <p class="stack">C# / .NET · PostgreSQL + pgvector · llama.cpp · Docker</p>
+        <div class="links"><a href="https://github.com/jesusjbriceno/rag-api" rel="noopener" data-en="View on GitHub ↗">Ver en GitHub ↗</a></div>
+      </article>
+      <article class="project">
+        <div class="project-head">
+          <h4>Invisible Engine</h4>
+          <span class="status" data-en="Experimental">Experimental</span>
+        </div>
+        <p data-en="Web engine to walk through spaces built from photos or renders, with a visual editor (Studio) to create and export scenes.">Motor web para recorrer espacios a partir de fotografías o renders, con un editor visual (Studio) para crear y exportar escenarios.</p>
+        <p class="stack">TypeScript · HTML · Node.js</p>
+        <div class="links"><a href="https://github.com/jesusjbriceno/invisible-engine" rel="noopener" data-en="View on GitHub ↗">Ver en GitHub ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="sobre-mi" class="about">
+    <div class="wrap">
+      <h2 data-en="About">Sobre mí</h2>
+      <p data-en="I'm a developer passionate about my work. I work with different technologies — web, backend, infrastructure — and I love learning and researching in software development and AI.">Soy un desarrollador apasionado por lo que hace. Trabajo con tecnologías distintas —web, backend, infraestructura— y me encanta aprender e investigar en el mundo del desarrollo y la IA.</p>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap">
+      <h2 data-en="Contact">Contacto</h2>
+      <p class="section-lead" data-en="Write to me about a project, an idea or just to say hi. I reply by email.">Escríbeme por un proyecto, una idea o simplemente para saludar. Respondo por correo.</p>
+      <form id="form" novalidate>
+        <div><label for="n" data-en="Name">Nombre</label><input id="n" autocomplete="name" required></div>
+        <div><label for="e">Email</label><input id="e" type="email" autocomplete="email" required></div>
+        <div><label for="m" data-en="Message">Mensaje</label><textarea id="m" required></textarea></div>
+        <div><button class="btn" type="submit" data-en="Send message">Enviar mensaje</button></div>
+        <p class="form-status" role="status" aria-live="polite" id="st"></p>
+      </form>
+      <div class="social">
+        <a href="https://github.com/jesusjbriceno" rel="noopener me">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/jesusjbriceno/" rel="noopener me">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" data-en="© 2026 Jesús Briceño · No cookies, no trackers">© 2026 Jesús Briceño · Sin cookies ni rastreadores</div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById("lang");
+  var es = true;
+  btn.addEventListener("click", function () {
+    es = !es;
+    document.documentElement.lang = es ? "es" : "en";
+    document.querySelectorAll("[data-en]").forEach(function (el) {
+      if (!el.dataset.es) el.dataset.es = el.textContent;
+      el.textContent = es ? el.dataset.es : el.dataset.en;
+    });
+    document.querySelectorAll("[data-en-html]").forEach(function (el) {
+      if (!el.dataset.esHtml) el.dataset.esHtml = el.innerHTML;
+      el.innerHTML = es ? el.dataset.esHtml : el.dataset.enHtml;
+    });
+    btn.textContent = es ? "EN" : "ES";
+    btn.setAttribute("aria-label", es ? "Switch to English" : "Cambiar a español");
+  });
+  document.getElementById("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    document.getElementById("st").textContent = es
+      ? "Prototipo: el envío real se conecta en la implementación."
+      : "Prototype: the real submission is wired up in the implementation.";
+  });
+})();
+</script>
+</body>
+</html>

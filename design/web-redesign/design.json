@@ -1,0 +1,10 @@
+{
+  "title": "Rediseño jesusjbriceno.dev",
+  "brief": "Replace the unreadable pixel-art landing with a readable, intuitive personal site (ES/EN) that adds a personal projects section: live sites and in-development GitHub repos.",
+  "feature": "odd/tasks/web-redesign.md",
+  "artboards": [
+    { "file": "01-editorial-claro.html", "title": "Editorial claro", "tradeoff": "Maximum readability and calm (serif headings, one column, list of projects); least visual punch, no avatar slot", "width": 1440, "height": 900 },
+    { "file": "02-oscuro-tecnico.html", "title": "Oscuro técnico", "tradeoff": "Keeps the night + amber identity and shows projects as scannable cards with status chips; dark UI is harder to read in bright light and cards are denser", "width": 1440, "height": 900 },
+    { "file": "03-dos-columnas.html", "title": "Dos columnas", "tradeoff": "Identity and navigation always visible on desktop, follows system light/dark; more app-like and the sidebar collapses on mobile", "width": 1440, "height": 900 }
+  ]
+}
