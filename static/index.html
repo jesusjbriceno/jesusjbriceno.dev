@@ -5,116 +5,180 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jesús Briceño — Desarrollador</title>
   <meta name="description" content="Jesús Briceño. Desarrollador apasionado, trabajo con distintas tecnologías y me gusta aprender e investigar en el mundo del desarrollo y la IA.">
-  <link rel="stylesheet" href="/css/fontface-void.css">
-  <link rel="stylesheet" href="/css/void.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Crect x='14' y='8' width='4' height='16' fill='%23E8A33D'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e0f12'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23e8a33d' stroke-width='2'/%3E%3Crect x='13' y='8' width='6' height='16' fill='%23e8a33d'/%3E%3C/svg%3E">
 </head>
-<body>
+<body id="top">
 
-<!--
-IMPECCABLE DIRECTION CONTRACT — seed 7b69ad24 · challenger 4 (void)
-THESIS: a worked queue built from a cracktro title screen — one bitmap face on an emissive black void, rank is depth, dust drifts behind, nothing is ever enclosed. Refuses every card, box and rule.
-OWN-WORLD: emissive black, four dust neutrals ash-to-ivory, one signal amber; Silkscreen at two sizes; overlap allowed, enclosure never; state is depth (brightness + letterspacing + drift).
-STORY: visitor lands in the void, the name burns at the front plane with an amber caret, the queue of what he does recedes into depth, contact lines sit at the front with the caret.
-FIRST VIEWPORT: black void with three drifting dust fields; the name line dead still and brightest at center; amber caret blinking at its head; queue lines behind at stepped depths.
-FORM: challenger card, rank 4 of 7. Seed key 7b69ad24.
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
--->
-
-<div class="void" id="top">
-
-  <div class="dust dust--far" aria-hidden="true"></div>
-  <div class="dust dust--mid" aria-hidden="true"></div>
-  <div class="dust dust--near" aria-hidden="true"></div>
-
-  <header class="void__top">
-    <span class="void__board">JB·DEV</span>
-    <button class="void__lang" id="lang-switch" role="switch" aria-checked="false" aria-label="Cambiar idioma ES/EN — Switch language ES/EN">
-      <span class="void__lang-opt">ES</span>
-      <span class="void__lang-sep" aria-hidden="true">·</span>
-      <span class="void__lang-opt">EN</span>
-    </button>
-  </header>
-
-  <main class="void__main">
-
-    <p class="void__name"><span class="void__caret" aria-hidden="true"></span>JESÚS BRICEÑO</p>
-
-    <p class="void__role">
-      <span data-lang="es">DESARROLLADOR · SIEMPRE APRENDIENDO</span>
-      <span data-lang="en" hidden>DEVELOPER · ALWAYS LEARNING</span>
-    </p>
-
-    <ul class="queue">
-      <li class="queue__item queue__item--d1">
-        <span data-lang="es">DESARROLLO WEB</span><span data-lang="en" hidden>WEB DEVELOPMENT</span>
-      </li>
-      <li class="queue__item queue__item--d2">
-        <span data-lang="es">BACKEND &amp; APIS</span><span data-lang="en" hidden>BACKEND &amp; APIS</span>
-      </li>
-      <li class="queue__item queue__item--d3">
-        <span data-lang="es">INFRAESTRUCTURA · DOCKER · LINUX</span><span data-lang="en" hidden>INFRASTRUCTURE · DOCKER · LINUX</span>
-      </li>
-      <li class="queue__item queue__item--d4">
-        <span data-lang="es">INTELIGENCIA ARTIFICIAL</span><span data-lang="en" hidden>ARTIFICIAL INTELLIGENCE</span>
-      </li>
-    </ul>
-
-    <p class="void__line void__line--d2">
-      <span data-lang="es">ME GUSTA ENTENDER CÓMO FUNCIONAN LAS COSAS POR DENTRO</span>
-      <span data-lang="en" hidden>I LIKE UNDERSTANDING HOW THINGS WORK ON THE INSIDE</span>
-    </p>
-    <p class="void__line void__line--d3">
-      <span data-lang="es">ROMPERLAS PARA VER POR QUÉ SE ROMPEN</span>
-      <span data-lang="en" hidden>BREAKING THEM TO SEE WHY THEY BREAK</span>
-    </p>
-
-    <nav class="void__contact" aria-label="Contacto">
-      <a class="void__link" href="https://github.com/jesusjbriceno" target="_blank" rel="noopener me">GITHUB</a>
-      <a class="void__link" href="https://www.linkedin.com/in/jesusjbriceno/" target="_blank" rel="noopener me">LINKEDIN</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="mark" href="#top">jesusjbriceno<span>.dev</span></a>
+    <nav class="main-nav" aria-label="Navegación principal — Main navigation">
+      <ul>
+        <li><a href="#proyectos"><span data-lang="es">Proyectos</span><span data-lang="en" hidden>Projects</span></a></li>
+        <li><a href="#sobre-mi"><span data-lang="es">Sobre mí</span><span data-lang="en" hidden>About</span></a></li>
+        <li><a href="#contacto"><span data-lang="es">Contacto</span><span data-lang="en" hidden>Contact</span></a></li>
+      </ul>
     </nav>
+    <button class="lang" id="lang-switch" type="button" role="switch" aria-checked="false" aria-label="Cambiar idioma ES/EN — Switch language ES/EN">
+      <span class="lang__opt lang__opt--es">ES</span>
+      <span class="lang__sep" aria-hidden="true">·</span>
+      <span class="lang__opt lang__opt--en">EN</span>
+    </button>
+  </div>
+</header>
 
-    <form class="probe" id="contact-form" novalidate>
-      <p class="probe__title">
-        <span data-lang="es">DEJA UNA SEÑAL</span>
-        <span data-lang="en" hidden>LEAVE A SIGNAL</span>
-      </p>
-      <div class="probe__fields">
-        <label class="probe__label" for="probe-name">
-          <span data-lang="es">NOMBRE</span><span data-lang="en" hidden>NAME</span>
-        </label>
-        <input class="probe__input" id="probe-name" name="name" type="text" maxlength="100" autocomplete="name" required>
-        <label class="probe__label" for="probe-email">
-          <span data-lang="es">EMAIL</span><span data-lang="en" hidden>EMAIL</span>
-        </label>
-        <input class="probe__input" id="probe-email" name="email" type="email" maxlength="254" autocomplete="email" required>
-        <label class="probe__label" for="probe-message">
-          <span data-lang="es">MENSAJE</span><span data-lang="en" hidden>MESSAGE</span>
-        </label>
-        <textarea class="probe__input probe__input--message" id="probe-message" name="message" maxlength="5000" rows="3" required></textarea>
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <!-- Avatar: initials "JB" while there is no photo. To use a photo later, replace the <span> below with:
+           <img class="avatar" src="/img/avatar.jpg" width="120" height="120" alt="Jesús Briceño">
+           CSP allows img-src 'self'; keep class="avatar" so the pixel frame applies. -->
+      <span class="avatar" role="img" aria-label="Avatar de Jesús Briceño (pendiente de foto) — Avatar of Jesús Briceño (photo pending)">JB</span>
+      <div class="hero-body">
+        <p class="kicker"><span data-lang="es">// desarrollador, siempre aprendiendo</span><span data-lang="en" hidden>// developer, always learning</span></p>
+        <h1 class="hero-title"><span data-lang="es">Jesús Briceño</span><span data-lang="en" hidden>Jesús Briceño</span><span class="caret" aria-hidden="true"></span></h1>
+        <p class="lead"><span data-lang="es">Me gusta entender cómo funcionan las cosas por dentro — y romperlas para ver por qué se rompen. Web, backend, infraestructura y, últimamente, mucha IA.</span><span data-lang="en" hidden>I like understanding how things work on the inside — and breaking them to see why they break. Web, backend, infrastructure and, lately, a lot of AI.</span></p>
+        <ul class="tags" aria-label="Áreas — Areas">
+          <li><span data-lang="es">desarrollo web</span><span data-lang="en" hidden>web development</span></li>
+          <li><span data-lang="es">backend &amp; APIs</span><span data-lang="en" hidden>backend &amp; APIs</span></li>
+          <li><span data-lang="es">docker · linux</span><span data-lang="en" hidden>docker · linux</span></li>
+          <li><span data-lang="es">IA</span><span data-lang="en" hidden>AI</span></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn--primary" href="#proyectos"><span data-lang="es">Ver proyectos</span><span data-lang="en" hidden>See projects</span></a>
+          <a class="btn" href="https://github.com/jesusjbriceno" rel="noopener me"><span data-lang="es">GitHub ↗</span><span data-lang="en" hidden>GitHub ↗</span></a>
+          <a class="btn" href="https://www.linkedin.com/in/jesusjbriceno/" rel="noopener me"><span data-lang="es">LinkedIn ↗</span><span data-lang="en" hidden>LinkedIn ↗</span></a>
+        </div>
       </div>
-      <!-- honeypot: invisible to humans, bait for bots -->
-      <p class="probe__hp" aria-hidden="true">
-        <label for="probe-website">WEBSITE</label>
-        <input id="probe-website" name="honeypot" type="text" tabindex="-1" autocomplete="off">
-      </p>
-      <div class="probe__action">
-        <button class="probe__send" id="probe-send" type="submit">
-          <span data-lang="es">TRANSMITIR</span>
-          <span data-lang="en" hidden>TRANSMIT</span>
-        </button>
-        <p class="probe__status" id="probe-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <section class="section" id="proyectos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span class="section-num" aria-hidden="true"><span data-lang="es">01</span><span data-lang="en" hidden>01</span></span><span data-lang="es">Proyectos</span><span data-lang="en" hidden>Projects</span></h2>
+        <p><span data-lang="es">Productos publicados y trabajo en marcha.</span><span data-lang="en" hidden>Published products and work in progress.</span></p>
       </div>
-    </form>
 
-  </main>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3><span data-lang="es">Mi Amigo Invisible</span><span data-lang="en" hidden>Mi Amigo Invisible</span></h3>
+            <span class="chip chip--live"><span data-lang="es">Publicado</span><span data-lang="en" hidden>Live</span></span>
+          </div>
+          <p><span data-lang="es">Sorteos de amigo invisible gratuitos: invita al grupo por correo sin registro, añade restricciones opcionales y envía a cada persona su asignación con un enlace único y seguro.</span><span data-lang="en" hidden>Free gift-exchange draws: invite your group by email without sign-up, add optional restrictions and send each person their match through a unique, secure link.</span></p>
+          <div class="stack"><span data-lang="es">astro · es/en</span><span data-lang="en" hidden>astro · es/en</span></div>
+          <div class="links">
+            <a href="https://miamigoinvisible.es" rel="noopener"><span data-lang="es">Visitar ↗</span><span data-lang="en" hidden>Visit ↗</span></a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3><span data-lang="es">Camino de Clase</span><span data-lang="en" hidden>Camino de Clase</span></h3>
+            <span class="chip chip--live"><span data-lang="es">Publicado</span><span data-lang="en" hidden>Live</span></span>
+          </div>
+          <p><span data-lang="es">Un instituto ilustrado para aprender Física de 4.º de ESO con simulaciones interactivas gratuitas y sin cuenta: siete simulaciones y siete retos.</span><span data-lang="en" hidden>An illustrated school to learn 4th-year ESO Physics with free interactive simulations, no account needed: seven simulations and seven challenges.</span></p>
+          <div class="stack"><span data-lang="es">html · css · javascript · svg · offline</span><span data-lang="en" hidden>html · css · javascript · svg · offline</span></div>
+          <div class="links">
+            <a href="https://caminodeclase.es" rel="noopener"><span data-lang="es">Visitar ↗</span><span data-lang="en" hidden>Visit ↗</span></a>
+            <a href="https://github.com/jesusjbriceno/refuerzo-estudios" rel="noopener"><span data-lang="es">Código ↗</span><span data-lang="en" hidden>Source ↗</span></a>
+          </div>
+        </article>
+        <article class="card card--pending">
+          <div class="card-top">
+            <h3><span data-lang="es">Universo Invisible</span><span data-lang="en" hidden>Universo Invisible</span></h3>
+            <span class="chip chip--soon"><span data-lang="es">Pronto</span><span data-lang="en" hidden>Soon</span></span>
+          </div>
+          <p><span data-lang="es">En preparación. Se publicará en universo-invisible.es.</span><span data-lang="en" hidden>In preparation. It will be published at universo-invisible.es.</span></p>
+        </article>
+      </div>
 
-  <footer class="void__foot">
-    <span data-lang="es">SIN COOKIES · SIN TRACKERS · 2026</span>
-    <span data-lang="en" hidden>NO COOKIES · NO TRACKERS · 2026</span>
-  </footer>
+      <p class="subhead"><span data-lang="es">// en desarrollo — código en GitHub</span><span data-lang="en" hidden>// in development — source on GitHub</span></p>
 
-</div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3><span data-lang="es">CAD Viewer</span><span data-lang="en" hidden>CAD Viewer</span></h3>
+            <span class="chip chip--dev"><span data-lang="es">En desarrollo</span><span data-lang="en" hidden>In dev</span></span>
+          </div>
+          <p><span data-lang="es">Visor CAD web de solo lectura: planos DWG/DXF y modelos STL/OBJ en el navegador, sin servidor ni subida. Integrable en Vue o React.</span><span data-lang="en" hidden>Read-only web CAD viewer: DWG/DXF drawings and STL/OBJ models in the browser, no server and no upload. Embeddable in Vue or React.</span></p>
+          <div class="stack"><span data-lang="es">typescript · wasm · three.js · vue · react</span><span data-lang="en" hidden>typescript · wasm · three.js · vue · react</span></div>
+          <div class="links">
+            <a href="https://github.com/jesusjbriceno/cad-viewer" rel="noopener"><span data-lang="es">Repositorio ↗</span><span data-lang="en" hidden>Repository ↗</span></a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3><span data-lang="es">RAG API</span><span data-lang="en" hidden>RAG API</span></h3>
+            <span class="chip chip--dev"><span data-lang="es">En desarrollo</span><span data-lang="en" hidden>In dev</span></span>
+          </div>
+          <p><span data-lang="es">Servicio RAG privado, independiente y multicliente, con contrato HTTP autenticado, embeddings locales y búsqueda vectorial.</span><span data-lang="en" hidden>Private, standalone, multi-client RAG service behind an authenticated HTTP contract, with local embeddings and vector search.</span></p>
+          <div class="stack"><span data-lang="es">c# · .net · postgres + pgvector · llama.cpp</span><span data-lang="en" hidden>c# · .net · postgres + pgvector · llama.cpp</span></div>
+          <div class="links">
+            <a href="https://github.com/jesusjbriceno/rag-api" rel="noopener"><span data-lang="es">Repositorio ↗</span><span data-lang="en" hidden>Repository ↗</span></a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3><span data-lang="es">Invisible Engine</span><span data-lang="en" hidden>Invisible Engine</span></h3>
+            <span class="chip chip--dev"><span data-lang="es">Experimental</span><span data-lang="en" hidden>Experimental</span></span>
+          </div>
+          <p><span data-lang="es">Motor web para recorrer espacios a partir de fotografías o renders, con un editor visual (Studio) para crear y exportar escenarios.</span><span data-lang="en" hidden>Web engine to walk through spaces built from photos or renders, with a visual editor (Studio) to create and export scenes.</span></p>
+          <div class="stack"><span data-lang="es">typescript · html · node.js</span><span data-lang="en" hidden>typescript · html · node.js</span></div>
+          <div class="links">
+            <a href="https://github.com/jesusjbriceno/invisible-engine" rel="noopener"><span data-lang="es">Repositorio ↗</span><span data-lang="en" hidden>Repository ↗</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div class="about" id="sobre-mi">
+        <h2><span class="section-num" aria-hidden="true"><span data-lang="es">02</span><span data-lang="en" hidden>02</span></span><span data-lang="es">Sobre mí</span><span data-lang="en" hidden>About</span></h2>
+        <p><span data-lang="es">Soy un desarrollador apasionado por lo que hace. Trabajo con tecnologías distintas y me encanta aprender e investigar en el mundo del desarrollo y la IA.</span><span data-lang="en" hidden>I'm a developer passionate about my work. I work with different technologies and I love learning and researching in software development and AI.</span></p>
+      </div>
+      <div class="contact" id="contacto">
+        <h2><span class="section-num" aria-hidden="true"><span data-lang="es">03</span><span data-lang="en" hidden>03</span></span><span data-lang="es">Contacto</span><span data-lang="en" hidden>Contact</span></h2>
+        <p class="contact-lead"><span data-lang="es">Un proyecto, una idea o simplemente saludar. Respondo por correo.</span><span data-lang="en" hidden>A project, an idea or just to say hi. I reply by email.</span></p>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="contact-name"><span data-lang="es">Nombre</span><span data-lang="en" hidden>Name</span></label>
+            <input id="contact-name" name="name" type="text" maxlength="100" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="contact-email"><span data-lang="es">Email</span><span data-lang="en" hidden>Email</span></label>
+            <input id="contact-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="contact-message"><span data-lang="es">Mensaje</span><span data-lang="en" hidden>Message</span></label>
+            <textarea id="contact-message" name="message" maxlength="5000" rows="4" required></textarea>
+          </div>
+          <!-- honeypot: invisible to humans, bait for bots -->
+          <p class="hp" aria-hidden="true">
+            <label for="contact-website">Website</label>
+            <input id="contact-website" name="honeypot" type="text" tabindex="-1" autocomplete="off">
+          </p>
+          <div class="field field--submit">
+            <button class="btn btn--primary" id="contact-send" type="submit"><span data-lang="es">Enviar mensaje</span><span data-lang="en" hidden>Send message</span></button>
+          </div>
+          <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>
+      <span data-lang="es">© 2026 Jesús Briceño · sin cookies · sin rastreadores</span>
+      <span data-lang="en" hidden>© 2026 Jesús Briceño · no cookies · no trackers</span>
+    </p>
+  </div>
+</footer>
 
 <script src="/js/lang.js"></script>
 <script src="/js/contact.js"></script>

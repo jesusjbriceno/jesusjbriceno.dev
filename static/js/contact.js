@@ -14,18 +14,18 @@
 
   var MSG = {
     es: {
-      sending: "TRANSMITIENDO…",
-      ok: "SEÑAL RECIBIDA · GRACIAS",
-      errValidation: "REVISA NOMBRE, EMAIL Y MENSAJE",
-      errBlocked: "TRANSMISIÓN RECHAZADA",
-      errServer: "NO SE PUDO TRANSMITIR · PRUEBA MÁS TARDE"
+      sending: "Enviando…",
+      ok: "Mensaje enviado. ¡Gracias!",
+      errValidation: "Revisa nombre, email y mensaje.",
+      errBlocked: "El envío ha sido bloqueado. Inténtalo más tarde.",
+      errServer: "No se ha podido enviar. Inténtalo más tarde."
     },
     en: {
-      sending: "TRANSMITTING…",
-      ok: "SIGNAL RECEIVED · THANK YOU",
-      errValidation: "CHECK NAME, EMAIL AND MESSAGE",
-      errBlocked: "TRANSMISSION REJECTED",
-      errServer: "COULD NOT TRANSMIT · TRY AGAIN LATER"
+      sending: "Sending…",
+      ok: "Message sent. Thank you!",
+      errValidation: "Please check name, email and message.",
+      errBlocked: "The submission was blocked. Please try again later.",
+      errServer: "Could not send. Please try again later."
     }
   };
 
@@ -36,13 +36,13 @@
 
   function setStatus(el, text, kind) {
     el.textContent = text; // textContent only — never HTML
-    el.className = "probe__status" + (kind ? " probe__status--" + kind : "");
+    el.className = "form-status" + (kind ? " form-status--" + kind : "");
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     var form = document.getElementById("contact-form");
-    var status = document.getElementById("probe-status");
-    var sendBtn = document.getElementById("probe-send");
+    var status = document.getElementById("contact-status");
+    var sendBtn = document.getElementById("contact-send");
     if (!form || !status || !sendBtn) return;
 
     form.addEventListener("submit", function (ev) {
