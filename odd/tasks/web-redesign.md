@@ -37,3 +37,4 @@ y otros que tengo que decidir aún o que están en desarrollo y que será mejor 
 - Invisible Engine - https://github.com/jesusjbriceno/invisible-engine"
 - L2 Decision: design system sync of static/css/void.css skipped on purpose — S1 rejects that system; artboards must not be bound to its tokens.
 - L3 T1: design/web-redesign/ with 01-editorial-claro, 02-oscuro-tecnico, 03-dos-columnas (ES/EN toggle, real project copy from sites/READMEs, contrast >= 4.99:1 checked, headless screenshots 1440/390). universo-invisible.es returned 521 at research time: shown as "Próximamente" without link. User offered an avatar photo: slot with "JB" initials in 02 and 03.
+- L4 Slice note: commit 684d249 is ~750 lines of throwaway design artboards (three alternative prototypes), not production code; it stays one slice and can be dropped from the PR once a direction is chosen.
